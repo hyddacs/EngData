@@ -1,48 +1,66 @@
+
 OPERATION_TYPES = {
-    # 地下洞室施工类
-    0: {'name': '洞口清危石', 'equip_id': 1, 'base_workload': 3000, 'min_time': 5.0},
-    1: {'name': '测量放线', 'equip_id': 0, 'base_workload': 500, 'min_time': 2.5},
-    2: {'name': '开挖钻孔', 'equip_id': 1, 'base_workload': 4000, 'min_time': 6.0},
-    3: {'name': '爆破', 'equip_id': 0, 'base_workload': 0, 'min_time': 6.0},
-    4: {'name': '出渣运输', 'equip_id': 2, 'base_workload': 6000, 'min_time': 7.0},
-    5: {'name': '锚杆钻孔', 'equip_id': 4, 'base_workload': 2000, 'min_time': 5.0},
-    6: {'name': '锚杆安装', 'equip_id': 4, 'base_workload': 1500, 'min_time': 4.0},
-    7: {'name': '挂网', 'equip_id': 0, 'base_workload': 800, 'min_time': 3.0},
-    8: {'name': '喷射混凝土', 'equip_id': 5, 'base_workload': 2500, 'min_time': 5.0},
-    9: {'name': '围岩监测', 'equip_id': 0, 'base_workload': 0, 'min_time': 2.0},
+    # 场地准备类
+    0: {'name': '施工道路修筑', 'equip_id': 1, 'base_workload': 3000, 'min_time': 5.0 * 2.5},
+    1: {'name': '场地平整', 'equip_id': 1, 'base_workload': 2500, 'min_time': 4.0 * 2.5},
+    2: {'name': '临建设施搭建', 'equip_id': 0, 'base_workload': 2000, 'min_time': 3.0 * 2.5},
 
-    # 上库坝体施工类
-    10: {'name': '坝基清基', 'equip_id': 1, 'base_workload': 5000, 'min_time': 7.0},
-    11: {'name': '坝基测量放线', 'equip_id': 0, 'base_workload': 600, 'min_time': 3.0},
-    12: {'name': '分层填筑（土石方运输）', 'equip_id': 2, 'base_workload': 8000, 'min_time': 8.0},
-    13: {'name': '分层摊铺', 'equip_id': 1, 'base_workload': 3000, 'min_time': 5.0},
-    14: {'name': '分层压实', 'equip_id': 3, 'base_workload': 4000, 'min_time': 6.0},
-    15: {'name': '压实度检测', 'equip_id': 0, 'base_workload': 0, 'min_time': 2.5},
-    16: {'name': '坝坡修整', 'equip_id': 1, 'base_workload': 2500, 'min_time': 4.5},
-    17: {'name': '反滤层铺设', 'equip_id': 1, 'base_workload': 2000, 'min_time': 4.0},
-    18: {'name': '坝面防护', 'equip_id': 0, 'base_workload': 1000, 'min_time': 3.0},
+    # 地下工程类
+    3: {'name': '洞口明挖', 'equip_id': 1, 'base_workload': 3500, 'min_time': 6.0 * 2.5},
+    4: {'name': '洞脸加固', 'equip_id': 4, 'base_workload': 1500, 'min_time': 4.0 * 2.5},
+    5: {'name': '洞身开挖', 'equip_id': 1, 'base_workload': 5000, 'min_time': 8.0 * 2.5},
+    6: {'name': '洞身支护', 'equip_id': 4, 'base_workload': 3000, 'min_time': 6.0 * 2.5},
+    7: {'name': '洞身衬砌', 'equip_id': 5, 'base_workload': 4000, 'min_time': 7.0 * 2.5},
+    8: {'name': '洞内灌浆', 'equip_id': 0, 'base_workload': 2000, 'min_time': 5.0 * 2.5},
+    9: {'name': '洞内清理', 'equip_id': 0, 'base_workload': 1000, 'min_time': 3.0 * 2.5},
 
-    # 下库边坡施工类
-    19: {'name': '边坡测量放线', 'equip_id': 0, 'base_workload': 500, 'min_time': 2.5},
-    20: {'name': '边坡开挖', 'equip_id': 1, 'base_workload': 5000, 'min_time': 7.0},
-    21: {'name': '边坡清坡', 'equip_id': 1, 'base_workload': 3000, 'min_time': 5.0},
-    22: {'name': '边坡排水孔钻孔', 'equip_id': 4, 'base_workload': 1800, 'min_time': 4.5},
-    23: {'name': '边坡锚杆钻孔', 'equip_id': 4, 'base_workload': 2200, 'min_time': 5.0},
-    24: {'name': '边坡锚杆安装', 'equip_id': 4, 'base_workload': 1500, 'min_time': 4.0},
-    25: {'name': '边坡挂网', 'equip_id': 0, 'base_workload': 700, 'min_time': 2.5},
-    26: {'name': '边坡喷射混凝土', 'equip_id': 5, 'base_workload': 2800, 'min_time': 5.5},
-    27: {'name': '边坡监测', 'equip_id': 0, 'base_workload': 0, 'min_time': 2.0},
+    # 大坝施工类
+    10: {'name': '坝基开挖', 'equip_id': 1, 'base_workload': 4000, 'min_time': 7.0 * 2.5},
+    11: {'name': '坝基处理', 'equip_id': 1, 'base_workload': 2500, 'min_time': 5.0 * 2.5},
+    12: {'name': '坝体填筑', 'equip_id': 2, 'base_workload': 6000, 'min_time': 9.0 * 2.5},
+    13: {'name': '坝体压实', 'equip_id': 3, 'base_workload': 3500, 'min_time': 6.0 * 2.5},
+    14: {'name': '坝坡修整', 'equip_id': 1, 'base_workload': 2000, 'min_time': 4.0 * 2.5},
+    15: {'name': '坝面防护', 'equip_id': 0, 'base_workload': 1500, 'min_time': 4.0 * 2.5},
+    16: {'name': '坝顶结构', 'equip_id': 0, 'base_workload': 1200, 'min_time': 3.0 * 2.5},
 
-    # 新增共用工序
-    28: {'name': '材料运输', 'equip_id': 2, 'base_workload': 350, 'min_time': 4.0},
-    29: {'name': '设备检修保养', 'equip_id': 0, 'base_workload': 0, 'min_time': 1.5}
+    # 边坡工程类
+    17: {'name': '边坡开挖', 'equip_id': 1, 'base_workload': 3500, 'min_time': 6.0 * 2.5},
+    18: {'name': '边坡支护', 'equip_id': 4, 'base_workload': 2500, 'min_time': 5.0 * 2.5},
+    19: {'name': '排水系统', 'equip_id': 4, 'base_workload': 1800, 'min_time': 4.0 * 2.5},
+    20: {'name': '坡面防护', 'equip_id': 5, 'base_workload': 2200, 'min_time': 5.0 * 2.5},
+    21: {'name': '监测仪器安装', 'equip_id': 0, 'base_workload': 800, 'min_time': 2.5 * 2.5},
+
+    # 厂房及机电类
+    22: {'name': '厂房开挖', 'equip_id': 1, 'base_workload': 4500, 'min_time': 8.0 * 2.5},
+    23: {'name': '厂房支护', 'equip_id': 4, 'base_workload': 3200, 'min_time': 7.0 * 2.5},
+    24: {'name': '厂房衬砌', 'equip_id': 5, 'base_workload': 3800, 'min_time': 7.0 * 2.5},
+    25: {'name': '机组基础', 'equip_id': 0, 'base_workload': 2500, 'min_time': 6.0 * 2.5},
+    26: {'name': '机电预埋件', 'equip_id': 0, 'base_workload': 1500, 'min_time': 4.0 * 2.5},
+
+    # 金属结构类
+    27: {'name': '压力钢管安装', 'equip_id': 0, 'base_workload': 3000, 'min_time': 7.0 * 2.5},
+    28: {'name': '闸门安装', 'equip_id': 0, 'base_workload': 2000, 'min_time': 5.0 * 2.5},
+    29: {'name': '启闭机安装', 'equip_id': 0, 'base_workload': 1500, 'min_time': 4.0 * 2.5},
+
+    # 辅助工程类
+    30: {'name': '施工便道', 'equip_id': 1, 'base_workload': 1800, 'min_time': 4.0 * 2.5},
+    31: {'name': '弃渣场处理', 'equip_id': 2, 'base_workload': 2200, 'min_time': 5.0 * 2.5},
+    32: {'name': '施工供水供电', 'equip_id': 0, 'base_workload': 1200, 'min_time': 3.0 * 2.5},
+
+    # 验收类
+    33: {'name': '分部验收', 'equip_id': 0, 'base_workload': 0, 'min_time': 2.0 * 2.5},
+    34: {'name': '整体验收', 'equip_id': 0, 'base_workload': 0, 'min_time': 3.0 * 2.5},
 }
+base_workload_factor =4;
+
+# ====================== 设备类型定义 ======================
+# 设备类型基础参数
 EQUIPMENT_TYPES_BASE = {
     1: {'name': '履带式挖掘机', 'count': 4,
         'high_efficiency': 240, 'high_working_power': 220, 'high_idle_power': 22, 'high_daily_cost': 3500,
         'low_efficiency': 150, 'low_working_power': 150, 'low_idle_power': 15, 'low_daily_cost': 2500,
         'energy_price': 0.8},
-    2: {'name': '重型自卸车', 'count': 6,  # 增加到6台，更符合实际配比
+    2: {'name': '重型自卸车', 'count': 6,
         'high_efficiency': 70, 'high_working_power': 200, 'high_idle_power': 20, 'high_daily_cost': 4500,
         'low_efficiency': 45, 'low_working_power': 120, 'low_idle_power': 12, 'low_daily_cost': 3000,
         'energy_price': 0.8},
@@ -59,32 +77,269 @@ EQUIPMENT_TYPES_BASE = {
         'low_efficiency': 34, 'low_working_power': 120, 'low_idle_power': 12, 'low_daily_cost': 2500,
         'energy_price': 0.8}
 }
-TASKS = {
-    # 地下洞室施工类 - 3个平行工作面
-    0: {'name': '地下洞室A1', 'type': '地下洞室施工类', 'op_seq': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
-    1: {'name': '地下洞室A2', 'type': '地下洞室施工类', 'op_seq': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
-    2: {'name': '地下洞室A3（出洞口）', 'type': '地下洞室施工类', 'op_seq': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
+EQUIPMENT_INSTANCES = {}
+equip_instance_counter = 0
 
-    # 上库坝体施工类 - 3个坝段
-    3: {'name': '上库坝体B1', 'type': '上库坝体施工类', 'op_seq': [10, 11, 12, 13, 14, 15, 16, 17, 18]},
-    4: {'name': '上库坝体B2', 'type': '上库坝体施工类', 'op_seq': [10, 11, 12, 13, 14, 15, 16, 17, 18]},
-    5: {'name': '上库坝体B3', 'type': '上库坝体施工类', 'op_seq': [10, 11, 12, 13, 14, 15, 16, 17, 18]},
+# 统计高效型和经济型设备总数
+high_efficiency_total = 0
+low_efficiency_total = 0
 
-    # 下库边坡施工类 - 3个坡段
-    6: {'name': '下库边坡C1', 'type': '下库边坡施工类', 'op_seq': [19, 20, 21, 22, 23, 24, 25, 26, 27]},
-    7: {'name': '下库边坡C2', 'type': '下库边坡施工类', 'op_seq': [19, 20, 21, 22, 23, 24, 25, 26, 27]},
-    8: {'name': '下库边坡C3', 'type': '下库边坡施工类', 'op_seq': [19, 20, 21, 22, 23, 24, 25, 26, 27]}
+for equip_type_id, equip_info in EQUIPMENT_TYPES_BASE.items():
+    equip_name = equip_info['name']
+    total_count = equip_info['count']
+        # 计算高效型和经济型设备数量（各占一半）
+    high_efficiency_count = total_count // 2
+    low_efficiency_count = total_count - high_efficiency_count
+
+    print(f"\n{equip_name} (共{total_count}台):")
+    print(f"  高效型: {high_efficiency_count}台, 经济型: {low_efficiency_count}台")
+
+    # 初始化设备类型计数器
+    high_counter = 1
+    low_counter = 1
+
+    for instance_idx in range(total_count):
+        # 前一半为高效型，后一半为经济型
+        if instance_idx < high_efficiency_count:
+            # 高效型设备
+            base_efficiency = equip_info['high_efficiency']
+            base_working_power = equip_info['high_working_power']
+            base_idle_power = equip_info['high_idle_power']
+            base_daily_cost = equip_info['high_daily_cost']
+            equip_type = "高效型"
+
+            # 生成设备名称：A1, A2, ...
+            device_name = f"{equip_info['name']}A{high_counter}"
+            high_counter += 1
+            high_efficiency_total += 1
+        else:
+            # 经济型设备
+            base_efficiency = equip_info['low_efficiency']
+            base_working_power = equip_info['low_working_power']
+            base_idle_power = equip_info['low_idle_power']
+            base_daily_cost = equip_info['low_daily_cost']
+            equip_type = "经济型"
+
+            # 生成设备名称：B1, B2, ...
+            device_name = f"{equip_info['name']}B{low_counter}"
+            low_counter += 1
+            low_efficiency_total += 1
+
+        # 计算实例参数
+        efficiency = base_efficiency
+        working_power = base_working_power
+        idle_power = base_idle_power
+        daily_fixed_cost = base_daily_cost
+
+        EQUIPMENT_INSTANCES[(equip_type_id, instance_idx)] = {
+            'instance_id': equip_instance_counter,
+            'equip_type_id': equip_type_id,
+            'instance_index': instance_idx,
+            'name': device_name,  # 使用新的命名方式
+            'efficiency': efficiency,
+            'working_power': working_power,
+            'idle_power': idle_power,
+            'daily_fixed_cost': daily_fixed_cost,
+            'energy_price': equip_info['energy_price'],
+            'type': equip_type
+        }
+
+        print(f"  设备{instance_idx + 1}({equip_type}): {device_name}, 效率={efficiency:.1f}, "
+              f"工作功耗={working_power:.1f}kW, 空载功耗={idle_power:.1f}kW, 日成本={daily_fixed_cost:.1f}元")
+        equip_instance_counter += 1
+# 任务定义
+SMALL_TASKS = {
+    # 任务1: 进场道路及场地准备
+    0: {'name': '施工准备', 'type': '准备工程', 'op_seq': [0, 1, 2]},
+
+    # 任务2: 上水库施工
+    1: {'name': '上水库施工', 'type': '水库工程', 'op_seq': [10, 11, 12, 13, 14, 15, 16]},
+
+    # 任务3: 引水隧洞施工
+    2: {'name': '引水隧洞', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务4: 下水库施工
+    3: {'name': '下水库施工', 'type': '水库工程', 'op_seq': [10, 11, 12, 13, 14, 15, 16]},
 }
 
-# 任务工作量因子（扩大差异以增强冲突）
-TASK_WORKLOAD_FACTOR = {
-    0: 1.3,  # 地下洞室A1
-    1: 1.7,  # 地下洞室A2
-    2: 1.4,  # 地下洞室A3
-    3: 1.2,  # 上库坝体B1
-    4: 1.6,  # 上库坝体B2
-    5: 1.3,  # 上库坝体B3
-    6: 0.9,  # 下库边坡C1
-    7: 0.8,  # 下库边坡C2
-    8: 1.2  # 下库边坡C3
+# 小型算例任务间依赖关系
+SMALL_DEPENDENCIES = {
+    # 逻辑1: 上水库和下水库需要施工准备完成后开始
+    1: 0,  # 上水库施工 -> 施工准备
+    3: 0,  # 下水库施工 -> 施工准备
+
+    # 逻辑2: 引水隧洞需要施工准备完成后开始
+    2: 0,  # 引水隧洞 -> 施工准备
+
+    # 逻辑3: 引水隧洞开挖前需要上水库部分开挖完成
+    2: 1,  # 引水隧洞 -> 上水库施工
+
+    # 逻辑4: 下水库需要上水库基础处理完成后开始
+    3: 1,  # 下水库施工 -> 上水库施工
 }
+
+# 中型抽水蓄能电站（8个任务）
+MEDIUM_TASKS = {
+    # 任务1: 进场道路及场地准备
+    0: {'name': '施工准备', 'type': '准备工程', 'op_seq': [0, 1, 2, 30, 32]},
+
+    # 任务2: 上水库工程
+    1: {'name': '上水库施工', 'type': '水库工程', 'op_seq': [10, 11, 12, 13, 14, 15, 16]},
+
+    # 任务3: 引水隧洞
+    2: {'name': '引水隧洞施工', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务4: 尾水隧洞
+    3: {'name': '尾水隧洞施工', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务5: 地下厂房
+    4: {'name': '地下厂房施工', 'type': '厂房工程', 'op_seq': [22, 23, 24, 25, 26]},
+
+    # 任务6: 下水库工程
+    5: {'name': '下水库施工', 'type': '水库工程', 'op_seq': [10, 11, 12, 13, 14, 15, 16]},
+
+    # 任务7: 边坡处理
+    6: {'name': '水库边坡处理', 'type': '边坡工程', 'op_seq': [17, 18, 19, 20, 21]},
+
+    # 任务8: 弃渣场处理
+    7: {'name': '弃渣场施工', 'type': '辅助工程', 'op_seq': [31]},
+}
+
+# 中型算例任务间依赖关系
+MEDIUM_DEPENDENCIES = {
+    # 第一级依赖：所有工程需要施工准备完成后开始
+    1: 0,  # 上水库施工 -> 施工准备
+    2: 0,  # 引水隧洞 -> 施工准备
+    3: 0,  # 尾水隧洞 -> 施工准备
+    5: 0,  # 下水库施工 -> 施工准备
+    7: 0,  # 弃渣场 -> 施工准备
+
+    # 第二级依赖：引水隧洞需要上水库开挖到一定程度
+    2: 1,  # 引水隧洞 -> 上水库施工
+
+    # 第三级依赖：尾水隧洞需要下水库开挖到一定程度
+    3: 5,  # 尾水隧洞 -> 下水库施工
+
+    # 第四级依赖：地下厂房需要引水隧洞和尾水隧洞开挖完成后开始
+    4: 2,  # 地下厂房 -> 引水隧洞
+    4: 3,  # 地下厂房 -> 尾水隧洞
+
+    # 第五级依赖：边坡处理需要水库主体施工基本完成
+    6: 1,  # 上水库边坡 -> 上水库施工
+    6: 5,  # 下水库边坡 -> 下水库施工
+
+    # 第六级依赖：弃渣场需要各洞室开挖开始后使用
+    7: 2,  # 弃渣场 -> 引水隧洞
+    7: 3,  # 弃渣场 -> 尾水隧洞
+    7: 4,  # 弃渣场 -> 地下厂房
+
+    # 安全距离依赖：引水隧洞和尾水隧洞不能同时爆破
+    3: 2,  # 尾水隧洞 -> 引水隧洞（爆破安全间隔）
+}
+
+# 大型抽水蓄能电站（12个任务）
+LARGE_TASKS = {
+    # 任务1: 施工准备
+    0: {'name': '施工准备', 'type': '准备工程', 'op_seq': [0, 1, 2, 30, 32]},
+
+    # 任务2: 上水库主体
+    1: {'name': '上水库施工', 'type': '水库工程', 'op_seq': [10, 11, 12, 13, 14, 15, 16]},
+
+    # 任务3: 上水库进/出水口
+    2: {'name': '上库进出水口', 'type': '洞口工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务4: 引水上平洞
+    3: {'name': '引水上平洞', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务5: 引水斜井
+    4: {'name': '引水斜井', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务6: 引水下平洞
+    5: {'name': '引水下平洞', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务7: 尾水上平洞
+    6: {'name': '尾水上平洞', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务8: 尾水斜井
+    7: {'name': '尾水斜井', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务9: 尾水下平洞
+    8: {'name': '尾水下平洞', 'type': '隧洞工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+
+    # 任务10: 地下厂房
+    9: {'name': '地下厂房施工', 'type': '厂房工程', 'op_seq': [22, 23, 24, 25, 26, 27, 28]},
+
+    # 任务11: 下水库主体
+    10: {'name': '下水库施工', 'type': '水库工程', 'op_seq': [10, 11, 12, 13, 14, 15, 16]},
+
+    # 任务12: 下水库出/进水口
+    11: {'name': '下库进出水口', 'type': '洞口工程', 'op_seq': [3, 4, 5, 6, 7, 8, 9]},
+}
+
+# 大型算例任务间依赖关系
+LARGE_DEPENDENCIES = {
+    # 第一级依赖：所有工程需要施工准备
+    1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0,
+
+    # 第二级依赖：洞口工程需要水库开挖到一定高程
+    2: 1,  # 上库进出水口 -> 上水库施工
+    11: 10,  # 下库进出水口 -> 下水库施工
+
+    # 第三级依赖：引水系统顺序施工
+    3: 2,  # 引水上平洞 -> 上库进出水口
+    4: 3,  # 引水斜井 -> 引水上平洞
+    5: 4,  # 引水下平洞 -> 引水斜井
+    5: 9,  # 引水下平洞 -> 地下厂房（连接）
+
+    # 第四级依赖：尾水系统顺序施工
+    6: 9,  # 尾水上平洞 -> 地下厂房
+    7: 6,  # 尾水斜井 -> 尾水上平洞
+    8: 7,  # 尾水下平洞 -> 尾水斜井
+    8: 11,  # 尾水下平洞 -> 下库进出水口（连接）
+
+    # 第五级依赖：地下厂房需要引水、尾水系统都开挖到一定位置
+    9: 4,  # 地下厂房 -> 引水斜井
+    9: 7,  # 地下厂房 -> 尾水斜井
+
+    # 第六级依赖：压力钢管安装顺序
+    9: 5,  # 压力钢管安装（在厂房内）-> 引水下平洞衬砌完成
+    9: 8,  # 压力钢管安装 -> 尾水下平洞衬砌完成
+
+    # 第七级依赖：下水库需要上水库基础处理完成
+    10: 1,  # 下水库施工 -> 上水库施工
+
+    # 第八级依赖：施工通道协调
+    3: 1,  # 引水上平洞 -> 上水库施工（施工便道）
+    5: 9,  # 引水下平洞 -> 地下厂房（施工通道）
+    8: 10,  # 尾水下平洞 -> 下水库施工（施工便道）
+
+    # 第九级依赖：安全距离和爆破协调
+    6: 3,  # 尾水上平洞与引水上平洞安全距离
+    4: 7,  # 引水斜井与尾水斜井安全距离
+    5: 8,  # 引水下平洞与尾水下平洞安全距离
+
+    # 第十级依赖：资源协调（大型设备有限）
+    4: 2,  # 引水斜井 -> 上库进出水口（共用钻机）
+    7: 6,  # 尾水斜井 -> 尾水上平洞（共用钻机）
+    9: 1,  # 地下厂房 -> 上水库施工（等待挖掘机）
+}
+
+# ====================== 根据规模选择算例 ======================
+if PROBLEM_SCALE == 'small':
+    TASKS = SMALL_TASKS
+    TASK_DEPENDENCIES = SMALL_DEPENDENCIES
+    print(f"使用小型算例: {len(TASKS)}个任务")
+elif PROBLEM_SCALE == 'medium':
+    TASKS = MEDIUM_TASKS
+    TASK_DEPENDENCIES = MEDIUM_DEPENDENCIES
+    print(f"使用中型算例: {len(TASKS)}个任务")
+elif PROBLEM_SCALE == 'large':
+    TASKS = LARGE_TASKS
+    TASK_DEPENDENCIES = LARGE_DEPENDENCIES
+    print(f"使用大型算例: {len(TASKS)}个任务")
+else:
+    TASKS = MEDIUM_TASKS
+    TASK_DEPENDENCIES = MEDIUM_DEPENDENCIES
+    print(f"使用默认中型算例: {len(TASKS)}个任务")
+
+
